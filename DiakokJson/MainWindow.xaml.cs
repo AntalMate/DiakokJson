@@ -19,6 +19,16 @@ namespace DiakokJson
     /// </summary>
     public partial class MainWindow : Window
     {
+        private void kiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
+            File.WriteAllText("diakok.json", fajlba);
+        }
         List<Diak> diakok = new List<Diak>();
         public MainWindow()
         {
@@ -28,7 +38,6 @@ namespace DiakokJson
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("diakok.json");
-            MessageBox.Show(jsonfile);
             diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
             dg.ItemsSource = diakok;
         }
@@ -41,17 +50,21 @@ namespace DiakokJson
                 Diak ujdiak = new Diak(nev, telszam.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
                 diakok.Add(ujdiak);
                 dg.Items.Refresh();
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    Encoder=JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                };
-                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
-                File.WriteAllText("diakok.json", fajlba);
+                kiiras();
             }
             catch(Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if (dg.SelectedItem is Diak)
+            {
+                diakok.Remove((Diak)dg.SelectedItem);
+                dg.Items.Refresh();
+                kiiras();
             }
         }
     }
