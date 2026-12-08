@@ -70,7 +70,22 @@ namespace DiakokJson
 
         private void modositas(object sender, RoutedEventArgs e)
         {
+            if (dg.SelectedItem is not Diak d)
+            {
+                MessageBox.Show("Előbb jelölj ki egy diákot!");
+                return;
+            }
 
+            
+
+            d.név = new Nev(kernev.Text, veznev.Text);
+            d.telefonszám = telszam.Text;
+            d.emailcím = email.Text;
+            d.zsebpénz = int.Parse(zsebpenz.Text);
+            d.telefonTípus = telefontipus.Text;
+
+            dg.Items.Refresh();
+            kiiras();
         }
 
         private void betoltes(object sender, SelectionChangedEventArgs e)
