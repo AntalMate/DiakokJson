@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -23,7 +25,9 @@ namespace DiakokJson
 
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
-
+            string jsonfile = File.ReadAllText("diakok.json");
+            MessageBox.Show(jsonfile);
+            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
         }
     }
 }
