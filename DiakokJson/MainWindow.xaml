@@ -12,7 +12,8 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
-            <Button Content="JSON Fájl Feldolgozása"/>
+            <Button Content="JSON Fájl Feldolgozása" Click="feldolgozas"/>
+            
         </StackPanel>
         <DataGrid Grid.Column="1"/>
     </Grid>

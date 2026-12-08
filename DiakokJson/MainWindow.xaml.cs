@@ -20,5 +20,10 @@ namespace DiakokJson
         {
             InitializeComponent();
         }
+
+        private void feldolgozas(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
