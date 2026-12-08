@@ -16,6 +16,9 @@ namespace DiakokJson
             this.vezeteknév = vezeteknév;
         }
 
-
+        public override string? ToString()
+        {
+            return vezeteknév+" "+keresztnév;
+        }
     }
 }
