@@ -67,5 +67,21 @@ namespace DiakokJson
                 kiiras();
             }
         }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+            Diak d = (Diak)dg.SelectedItem;
+            veznev.Text = d.név.vezetéknév;
+            kernev.Text = d.név.keresztnév;
+            telszam.Text = d.telefonszám;
+            email.Text = d.emailcím;
+            zsebpenz.Text = d.zsebpénz.ToString();
+            telefontipus.SelectedValue = d.telefonTípus;
+        }
     }
 }

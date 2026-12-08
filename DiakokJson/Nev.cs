@@ -8,17 +8,17 @@ namespace DiakokJson
     {
 
         public string keresztnév { get; set; }
-        public string vezeteknév { get; set; }
+        public string vezetéknév { get; set; }
 
-        public Nev(string keresztnév, string vezeteknév)
+        public Nev(string keresztnév, string vezetéknév)
         {
             this.keresztnév = keresztnév;
-            this.vezeteknév = vezeteknév;
+            this.vezetéknév = vezetéknév;
         }
 
         public override string? ToString()
         {
-            return vezeteknév+" "+keresztnév;
+            return vezetéknév+" "+keresztnév;
         }
     }
 }

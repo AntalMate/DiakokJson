@@ -24,16 +24,17 @@
             <Label Content="Zsebpénz:"/>
             <TextBox Margin="5" x:Name="zsebpenz"/>
             <Label Content="Telefon típus:"/>
-            <ComboBox x:Name="telefontipus" Margin="5">
-                <ComboBoxItem IsSelected="True" Content="Android"/>
-                <ComboBoxItem Content="Iphone"/>
-                <ComboBoxItem Content="Egyéb"/>
+            <ComboBox x:Name="telefontipus" Margin="5" SelectedValuePath="Content">
+                <ComboBoxItem IsSelected="True" Content="android"/>
+                <ComboBoxItem Content="iphone"/>
+                <ComboBoxItem Content="egyéb"/>
             </ComboBox>
 
             <Button Content="Hozzáadás" Click="hozzaadas"/>
             <Button Content="Törlés" Click="torles"/>
+            <Button Content="Modositas" Click="modositas"/>
 
         </StackPanel>
-        <DataGrid x:Name="dg" Grid.Column="1"/>
+        <DataGrid IsReadOnly="True" x:Name="dg" Grid.Column="1" SelectionChanged="betoltes"/>
     </Grid>
 </Window>
